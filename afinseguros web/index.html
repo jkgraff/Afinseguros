@@ -258,7 +258,7 @@ footer{background:#0d1d30;color:#c4d0dc;padding:25px 0;font-size:11px}
       const probe=()=>{
         if(i>=paths.length){resolve(null);return;}
         const path=paths[i++]; const img=new Image();
-        img.onload=()=>resolve(new URL(path,document.baseURI).href);
+        img.onload=()=>{const url=new URL(path,document.baseURI); url.searchParams.set('v','afin-logo-20261229'); resolve(url.href);};
         img.onerror=probe;
         img.src=new URL(path,document.baseURI).href;
       };
